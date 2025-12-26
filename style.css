@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden; /* 🔥 IMPORTANT */
+}
+
+
+#book {
+  width: 600px;
+  height: 800px;
+  overflow: hidden;       /* 🔥 hides scrollbars */
+  transform-origin: center center;
+}
+
+#book {
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+  cursor: grab;
+}
+
+#book.dragging {
+  cursor: grabbing;
+}
+
+
+.controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.controls button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+html {
+  overflow: hidden;
+}
+
+/* When panning mode is active */
+.pan-mode {
+  pointer-events: none; /* ❌ disables page flip drag */
+}
